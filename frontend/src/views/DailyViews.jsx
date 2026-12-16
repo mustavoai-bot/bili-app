@@ -5,6 +5,7 @@ import { useFetch, useTick } from "../lib/hooks.js";
 import { fmt, set, useS } from "../lib/store.js";
 import { haptic } from "../lib/ui.js";
 import { NewsList, useNews } from "./Home.jsx";
+import { useWeather } from "../lib/weather.js";
 
 const CITIES = [["tsh", "Toshkent"], ["sam", "Samarqand"], ["bux", "Buxoro"], ["and", "Andijon"], ["far", "Farg'ona"], ["nam", "Namangan"], ["qar", "Qarshi"], ["ter", "Termiz"], ["jiz", "Jizzax"], ["gul", "Guliston"], ["nav", "Navoiy"], ["urg", "Urganch"], ["nuk", "Nukus"], ["tvl", "Nurafshon"]];
 const UZD = ["Yakshanba", "Dushanba", "Seshanba", "Chorshanba", "Payshanba", "Juma", "Shanba"];
@@ -24,7 +25,7 @@ export function prNext(t) {
 
 export function Weather() {
   const S = useS();
-  const W = useFetch("weather?c=" + S.city, 600000);
+  const W = useWeather(S.city);
   if (!W) return <><CityChips /><Loading text="Ob-havo yuklanmoqda…" /></>;
   if (!W.cur) return <><CityChips /><ErrorBox /></>;
   const c = W.cur;
@@ -94,7 +95,7 @@ export function News() {
 
 export function DailyHub() {
   const S = useS();
-  const W = useFetch("weather?c=" + S.city, 600000), R = useFetch("rates", 1800000), P = useFetch("prayer?c=" + S.city, 1800000);
+  const W = useWeather(S.city), R = useFetch("rates", 1800000), P = useFetch("prayer?c=" + S.city, 1800000);
   const news = useNews();
   const nx = P && P.t ? prNext(P.t) : null, nn = nx && PRN.find((x) => x[0] === nx[0]);
   return (
