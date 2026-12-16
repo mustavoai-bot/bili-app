@@ -1,0 +1,27 @@
+# Render.com uchun: GitHub repozitoriyni ulang, Render bu faylni o'zi o'qiydi
+services:
+  - type: web
+    name: bili
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: cd backend && gunicorn bili.wsgi --bind 0.0.0.0:$PORT --workers 2
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ADMIN_IDS
+        value: 5108948598,888080245
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: DATABASE_URL
+        sync: false
