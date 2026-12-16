@@ -1,0 +1,23 @@
+{
+  "name": "bili — hammasi bir joyda",
+  "short_name": "bili",
+  "description": "Kino, ob-havo, valyuta, namoz vaqtlari, o'yinlar, do'kon va taom yetkazish bitta ilovada.",
+  "lang": "uz",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060a18",
+  "theme_color": "#060a18",
+  "categories": ["lifestyle", "entertainment", "news"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Kundalik", "url": "/#daily", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Kinolar", "url": "/#movies", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Taom", "url": "/#food", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /django-admin/
+
+Sitemap: https://bili.onrender.com/sitemap.xml
